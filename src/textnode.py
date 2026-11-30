@@ -4,7 +4,7 @@ import typing
 from htmlnode import LeafNode
 
 class TextType(Enum):
-    PLAIN = "plain"
+    TEXT = "plain"
     BOLD = "bold"
     ITALIC = "italic"
     CODE = "code"
@@ -30,7 +30,7 @@ class TextNode:
 
 
 def text_node_to_html_node(text_node: TextNode) -> LeafNode:
-    if text_node.text_type == TextType.PLAIN:
+    if text_node.text_type == TextType.TEXT:
         return LeafNode(tag=None, value=text_node.text)
     elif text_node.text_type == TextType.BOLD:
         return LeafNode(tag="b", value=text_node.text)

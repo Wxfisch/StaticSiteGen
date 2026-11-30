@@ -54,14 +54,14 @@ class TestTextNode(unittest.TestCase):
                 self.assertNotEqual(left, right)
 
     def test_text(self):
-        node = TextNode("This is a text node", TextType.PLAIN)
+        node = TextNode("This is a text node", TextType.TEXT)
         html_node = text_node_to_html_node(node)
         self.assertEqual(html_node.tag, None)
         self.assertEqual(html_node.value, "This is a text node")
 
     def test_text_node_to_html_node(self):
         cases = [
-            (TextNode("plain", TextType.PLAIN), None, "plain", None),
+            (TextNode("plain", TextType.TEXT), None, "plain", None),
             (TextNode("bold", TextType.BOLD), "b", "bold", None),
             (TextNode("italic", TextType.ITALIC), "i", "italic", None),
             (TextNode("code", TextType.CODE), "code", "code", None),
