@@ -28,6 +28,20 @@ class TextNode:
     def __repr__(self) -> str:
         return f"TextNode(text={self.text}, text_type={self.text_type}, url={self.url})"
 
+def text_to_textnodes(text: str) -> list[TextNode]:
+    
+    from split import split_nodes_delimiter, split_nodes_image, split_nodes_link
+    
+    nodes: list[TextNode] = [TextNode(text, TextType.TEXT)]
+
+    nodes = split_nodes_delimiter(nodes, "`", TextType.CODE)
+    nodes = split_nodes_image(nodes)
+    nodes = split_nodes_link(nodes)
+    nodes = split_nodes_delimiter(nodes, "**", TextType.BOLD)
+    nodes = split_nodes_delimiter(nodes, "_", TextType.ITALIC)
+    nodes = split_nodes_delimiter(nodes, "*", TextType.ITALIC)
+
+    return nodes
 
 def text_node_to_html_node(text_node: TextNode) -> LeafNode:
     if text_node.text_type == TextType.TEXT:
